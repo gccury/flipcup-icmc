@@ -107,7 +107,3 @@ python3 simple-simulator/testes/valida.py build/simulador-sanitizado \
 
 **Link pendente.** Adicionar aqui o link do YouTube ou do Google Drive após a gravação.
 
-## Créditos
-
-- Eduardo Simões e colaboradores do [Processador ICMC](https://github.com/simoesusp/Processador-ICMC). O template C, o `TesteCPU.asm`, o montador 1.2 e o mapa de caracteres padrão vêm da [revisão `507ebd6`](https://github.com/simoesusp/Processador-ICMC/tree/507ebd63daef46be34f7577c54083df51e121b40). A implementação da CPU segue o [manual oficial](https://github.com/simoesusp/Processador-ICMC/blob/507ebd63daef46be34f7577c54083df51e121b40/Manual/ProcessadorICMC2.pdf). A [GPL-3.0](simple-simulator/LICENSE) acompanha os arquivos oficiais redistribuídos e seus derivados.
-- [ICMC_GALAXY](https://github.com/lvcosta2704/ICMC_GALAXY) serviu de referência para a organização da entrega.
