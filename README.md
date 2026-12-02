@@ -54,6 +54,70 @@ chmod u+x ~/Downloads/goICMCsim-macOS-arm64
 
 No simulador, escolha **options → run until halt** e use a janela do jogo para digitar. A janela usa a posição de cada `OUTCHAR` para desenhar a tela de 40 × 30, incluindo o placar, o marcador e o copo.
 
+### Windows x64
+
+#### 1. Jogar com os arquivos prontos
+
+Abra a release **v1.0** do goICMCsim e, na lista **Assets**, baixe `goICMCsim-windows-amd64.exe`. Esse é o simulador gráfico que executa o jogo. [Releases oficiais do goICMCsim](https://github.com/lucasgpulcinelli/goICMCsim/releases) · [Download do .exe para Windows x64](https://github.com/lucasgpulcinelli/goICMCsim/releases/download/v1.0/goICMCsim-windows-amd64.exe)
+
+Separe dois arquivos `.mif` em uma pasta fácil de localizar, como **Downloads**. O repositório distribui o código-fonte. Você pode pedir os dois arquivos prontos ao grupo ou seguir o [passo 2](#2-gerar-os-arquivos-a-partir-do-repositório).
+
+- `FlipCup-32k.mif` contém o jogo já montado, no tamanho aceito pelo simulador.
+- `charmap-oficial.mif` define os caracteres da tela. Você também pode baixar o mapa do Processador ICMC e salvá-lo com esse nome. [Mapa de caracteres oficial](https://raw.githubusercontent.com/simoesusp/Processador-ICMC/507ebd63daef46be34f7577c54083df51e121b40/Simple_Simulator/charmap.mif)
+
+**Na interface gráfica do Windows**
+
+1. No Explorador de Arquivos, dê dois cliques em `goICMCsim-windows-amd64.exe`.
+2. No simulador, escolha **file → open code MIF** e abra `FlipCup-32k.mif`.
+3. Escolha **file → open char MIF** e abra `charmap-oficial.mif`.
+4. Escolha **options → run until halt** para iniciar o jogo.
+5. Com a janela do simulador em foco, use **W** e **S** para escolher o modo no menu. O jogo lê `w` e `s` minúsculos, então digite sem Shift e com Caps Lock desligado. Pressione **Espaço** para confirmar e, durante a partida, para virar o copo perto do centro da barra.
+
+#### 2. Gerar os arquivos a partir do repositório
+
+**No PowerShell como administrador**, se ainda precisar instalar o WSL, rode o comando abaixo e reinicie o computador quando solicitado. [Guia oficial de instalação do WSL](https://learn.microsoft.com/pt-br/windows/wsl/install)
+
+```powershell
+wsl --install -d Ubuntu
+```
+
+**No Ubuntu via WSL**, abra **Ubuntu** pelo menu Iniciar do Windows. Na primeira abertura, siga as instruções para criar seu usuário Linux. No terminal do Ubuntu, instale o GCC, os cabeçalhos da biblioteca C, o Make e o Awk usados na montagem, além das ferramentas para clonar e baixar o mapa.
+
+```bash
+sudo apt update
+sudo apt install gcc libc6-dev make gawk git gh curl ca-certificates
+```
+
+Ainda no Ubuntu, execute o login abaixo e conclua a autenticação no navegador com uma conta do GitHub autorizada no repositório privado. [Repositório Flip Cup](https://github.com/gccury/flipcup-icmc)
+
+```bash
+gh auth login --hostname github.com --git-protocol https --web
+```
+
+Volte ao terminal do Ubuntu, clone o projeto e execute a montagem. Em seguida, baixe o mapa oficial na pasta de saída.
+
+```bash
+cd ~
+gh repo clone gccury/flipcup-icmc
+cd flipcup-icmc
+make -C simple-simulator CC=gcc jogo-grafico
+curl -fL 'https://raw.githubusercontent.com/simoesusp/Processador-ICMC/507ebd63daef46be34f7577c54083df51e121b40/Simple_Simulator/charmap.mif' \
+  -o build/charmap-oficial.mif
+```
+
+O Makefile gera `build/FlipCup.mif` e `build/FlipCup-32k.mif`. O comando `curl` salva `build/charmap-oficial.mif`. Para o goICMCsim v1.0, use a imagem `FlipCup-32k.mif`, de 32 Ki palavras.
+
+Ainda no Ubuntu e a partir da raiz do repositório, abra a pasta de saída no Explorador do Windows.
+
+```bash
+cd build
+explorer.exe .
+```
+
+No Explorador, copie `FlipCup-32k.mif` e `charmap-oficial.mif` para **Downloads**. Depois, abra o `.exe` e carregue os arquivos como no [passo 1](#1-jogar-com-os-arquivos-prontos).
+
+**Validação.** O procedimento foi conferido com o Makefile e a release oficial. A geração da imagem e o download do mapa foram verificados no macOS. A execução completa no Windows x64, incluindo o WSL e o simulador gráfico, ainda precisa ser testada.
+
 ## Demonstração 2 — CPU em C
 
 ```sh
